@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import Reveal from "../../components/Reveal";
 import Icon from "../../components/Icon";
 import works from "../../data/works";
+import useDocumentMeta from "../../hooks/useDocumentMeta";
 
 const chavetta = works.find((work) => work.id === "chavetta");
 
@@ -11,6 +12,12 @@ const linkButtonBase =
 
 const Chavetta = () => {
   const { t } = useTranslation();
+  useDocumentMeta({
+    title: chavetta
+      ? `${chavetta.name} — Eduardo Martins`
+      : t("seo.work.title"),
+    description: chavetta ? t(chavetta.taglineKey) : undefined,
+  });
 
   if (!chavetta) return null;
 

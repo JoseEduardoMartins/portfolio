@@ -11,6 +11,28 @@ const ptBr = {
             work: "Trabalhos",
             contact: "Contato",
         },
+        seo: {
+            home: {
+                title: "Eduardo Martins — Software Engineer",
+                description:
+                    "Software Engineer & Frontend Specialist. JavaScript, TypeScript, React, Node.js, microfrontends e design systems.",
+            },
+            journey: {
+                title: "Trajetória — Eduardo Martins",
+                description:
+                    "Minha experiência, formação e as tecnologias que domino como engenheiro de software.",
+            },
+            work: {
+                title: "Trabalhos — Eduardo Martins",
+                description:
+                    "Produtos e projetos que construí de ponta a ponta, além de open-source no meu GitHub.",
+            },
+            contact: {
+                title: "Contato — Eduardo Martins",
+                description:
+                    "Vamos conversar sobre o seu projeto. Estou aberto a novas oportunidades.",
+            },
+        },
         pages: {
             journey: {
                 eyebrow: "Trajetória",
@@ -269,6 +291,8 @@ const ptBr = {
                 showLess: "Ver menos",
                 viewGithub: "Ver no GitHub",
                 noDescription: "Sem descrição.",
+                error: "Não consegui carregar os repositórios agora.",
+                retry: "Tentar de novo",
             },
             contact: {
                 eyebrow: "Vamos conversar",

@@ -11,6 +11,28 @@ const enUs = {
             work: "Work",
             contact: "Contact",
         },
+        seo: {
+            home: {
+                title: "Eduardo Martins — Software Engineer",
+                description:
+                    "Software Engineer & Frontend Specialist. JavaScript, TypeScript, React, Node.js, microfrontends and design systems.",
+            },
+            journey: {
+                title: "Journey — Eduardo Martins",
+                description:
+                    "My experience, education and the technologies I work with as a software engineer.",
+            },
+            work: {
+                title: "Work — Eduardo Martins",
+                description:
+                    "Products and projects I built end to end, plus open-source work on my GitHub.",
+            },
+            contact: {
+                title: "Contact — Eduardo Martins",
+                description:
+                    "Let's talk about your project. I'm open to new opportunities.",
+            },
+        },
         pages: {
             journey: {
                 eyebrow: "Journey",
@@ -269,6 +291,8 @@ const enUs = {
                 showLess: "Show less",
                 viewGithub: "View on GitHub",
                 noDescription: "No description.",
+                error: "Couldn't load the repositories right now.",
+                retry: "Try again",
             },
             contact: {
                 eyebrow: "Let's talk",

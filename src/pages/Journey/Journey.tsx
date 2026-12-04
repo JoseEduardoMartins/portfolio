@@ -3,9 +3,14 @@ import PageHeader from "../../components/PageHeader";
 import Experiences from "../../sections/Experiences";
 import Skils from "../../sections/Skils";
 import Education from "../../sections/Education";
+import useDocumentMeta from "../../hooks/useDocumentMeta";
 
 const Journey = () => {
   const { t } = useTranslation();
+  useDocumentMeta({
+    title: t("seo.journey.title"),
+    description: t("seo.journey.description"),
+  });
 
   return (
     <div className="w-full">
