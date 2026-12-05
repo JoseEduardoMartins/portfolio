@@ -1,3 +1,10 @@
+# [1.6.0](https://github.com/JoseEduardoMartins/portfolio/compare/v1.5.0...v1.6.0) (2026-12-05)
+
+
+### Features
+
+* **seo:** meta por rota, lang dinâmico e resiliência no fetch de repos ([e727d28](https://github.com/JoseEduardoMartins/portfolio/commit/e727d2876b575ea2eb26a4a9ba77450bbfbebf12))
+
 # [1.5.0](https://github.com/JoseEduardoMartins/portfolio/compare/v1.4.0...v1.5.0) (2026-11-27)
 
 
