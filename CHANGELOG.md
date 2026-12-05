@@ -1,3 +1,10 @@
+## [1.6.1](https://github.com/JoseEduardoMartins/portfolio/compare/v1.6.0...v1.6.1) (2026-12-05)
+
+
+### Performance Improvements
+
+* **app:** code-splitting por rota, sitemap e mais cobertura de testes ([7455824](https://github.com/JoseEduardoMartins/portfolio/commit/745582418dec178fba9085fabebc86a03f11ed0b))
+
 # [1.6.0](https://github.com/JoseEduardoMartins/portfolio/compare/v1.5.0...v1.6.0) (2026-12-05)
 
 
