@@ -20,7 +20,9 @@ describe("Repositories.service getAll", () => {
 
     const result = await getAll();
 
-    expect(mockedGet).toHaveBeenCalledWith(`/users/${github.name}/repos`);
+    expect(mockedGet).toHaveBeenCalledWith(`/users/${github.name}/repos`, {
+      params: { per_page: 100, sort: "updated" },
+    });
     expect(result).toEqual(repos);
   });
 

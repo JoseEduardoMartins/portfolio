@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import Reveal from "../../components/Reveal";
 import Icon from "../../components/Icon";
 import works from "../../data/works";
+import useDocumentMeta from "../../hooks/useDocumentMeta";
 
 const infinider = works.find((work) => work.id === "infinider");
 
@@ -11,6 +12,12 @@ const linkButtonBase =
 
 const Infinider = () => {
   const { t } = useTranslation();
+  useDocumentMeta({
+    title: infinider
+      ? `${infinider.name} — Eduardo Martins`
+      : t("seo.work.title"),
+    description: infinider ? t(infinider.taglineKey) : undefined,
+  });
 
   if (!infinider) return null;
 

@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import Reveal from "../../components/Reveal";
 import Icon from "../../components/Icon";
 import works from "../../data/works";
+import useDocumentMeta from "../../hooks/useDocumentMeta";
 
 const teamManager = works.find((work) => work.id === "team-manager");
 
@@ -11,6 +12,12 @@ const linkButtonBase =
 
 const TeamManager = () => {
   const { t } = useTranslation();
+  useDocumentMeta({
+    title: teamManager
+      ? `${teamManager.name} — Eduardo Martins`
+      : t("seo.work.title"),
+    description: teamManager ? t(teamManager.taglineKey) : undefined,
+  });
 
   if (!teamManager) return null;
 

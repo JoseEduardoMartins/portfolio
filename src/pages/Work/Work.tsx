@@ -3,9 +3,14 @@ import PageHeader from "../../components/PageHeader";
 import WorkCard from "../../components/WorkCard";
 import Repositories from "../../sections/Repositories";
 import works from "../../data/works";
+import useDocumentMeta from "../../hooks/useDocumentMeta";
 
 const Work = () => {
   const { t } = useTranslation();
+  useDocumentMeta({
+    title: t("seo.work.title"),
+    description: t("seo.work.description"),
+  });
 
   return (
     <div className="w-full">

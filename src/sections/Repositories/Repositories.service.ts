@@ -15,7 +15,11 @@ export interface Repository {
 }
 
 const getAll = async (): Promise<Repository[]> => {
-  const response = await http.get<Repository[]>(`/users/${github.name}/repos`);
+  const response = await http.get<Repository[]>(`/users/${github.name}/repos`, {
+    // A API anônima pagina em 30 por padrão; pedimos o máximo (100) já ordenado
+    // pelos commits mais recentes.
+    params: { per_page: 100, sort: "updated" },
+  });
   return response.data;
 };
 
