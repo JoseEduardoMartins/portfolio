@@ -1,6 +1,10 @@
 import { useState, useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import { getAll, Repository as RepositoryData } from "./Repositories.service";
+import {
+  getAll,
+  cleanRepositories as clean,
+  Repository as RepositoryData,
+} from "./Repositories.service";
 import SectionHeader from "../../components/SectionHeader";
 import Reveal from "../../components/Reveal";
 import Icon from "../../components/Icon";
@@ -15,19 +19,6 @@ type Status = "loading" | "ready" | "error";
 
 const actionBase =
   "inline-flex items-center gap-2.5 py-3 px-[22px] rounded-xl text-sm font-semibold cursor-pointer transition-[transform,border-color,color] duration-200 ease-[var(--ease)]";
-
-const clean = (repos: RepositoryData[]) =>
-  repos
-    .filter(
-      (repo) =>
-        !repo.fork &&
-        repo.name.toLowerCase() !== config.github.name.toLowerCase()
-    )
-    .sort(
-      (a, b) =>
-        b.stargazers_count - a.stargazers_count ||
-        new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime()
-    );
 
 const readCache = (): RepositoryData[] | null => {
   try {

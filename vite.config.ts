@@ -26,10 +26,10 @@ export default defineConfig({
         "src/**/*.{test,spec}.{ts,tsx}",
       ],
       thresholds: {
-        statements: 40,
+        statements: 50,
         branches: 40,
-        functions: 40,
-        lines: 40,
+        functions: 45,
+        lines: 55,
       },
     },
   },

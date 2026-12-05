@@ -1,13 +1,16 @@
+import { lazy } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
-import Home from "./pages/Home";
-import Journey from "./pages/Journey";
-import Work from "./pages/Work";
-import Infinider from "./pages/Work/Infinider";
-import Chavetta from "./pages/Work/Chavetta";
-import TeamManager from "./pages/Work/TeamManager";
-import Kesia from "./pages/Work/Kesia";
-import Contact from "./pages/Contact";
+
+// Cada rota vira um chunk próprio, enxugando o JS do carregamento inicial.
+const Home = lazy(() => import("./pages/Home"));
+const Journey = lazy(() => import("./pages/Journey"));
+const Work = lazy(() => import("./pages/Work"));
+const Infinider = lazy(() => import("./pages/Work/Infinider"));
+const Chavetta = lazy(() => import("./pages/Work/Chavetta"));
+const TeamManager = lazy(() => import("./pages/Work/TeamManager"));
+const Kesia = lazy(() => import("./pages/Work/Kesia"));
+const Contact = lazy(() => import("./pages/Contact"));
 
 const App = () => (
   <BrowserRouter>

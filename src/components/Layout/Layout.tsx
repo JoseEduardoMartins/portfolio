@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Header from "../Header";
 import Sidebar from "../Sidebar";
@@ -17,7 +17,9 @@ const Layout = () => {
       <Sidebar />
       {/* keyed by route so the entrance reveal re-orchestrates on navigation */}
       <main key={pathname} className="flex-1">
-        <Outlet />
+        <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
     </div>
