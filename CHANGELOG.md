@@ -1,3 +1,10 @@
+# [1.7.0](https://github.com/JoseEduardoMartins/portfolio/compare/v1.6.1...v1.7.0) (2026-12-18)
+
+
+### Features
+
+* **work:** adiciona case study do mini-link ([cb6bcfc](https://github.com/JoseEduardoMartins/portfolio/commit/cb6bcfc2e38967fa5eecec8145bc33feada0afae))
+
 ## [1.6.1](https://github.com/JoseEduardoMartins/portfolio/compare/v1.6.0...v1.6.1) (2026-12-05)
 
 
