@@ -196,6 +196,44 @@ const ptBr = {
                     },
                 },
             },
+            miniLink: {
+                tagline:
+                    "SaaS de encurtamento de URLs: links curtos com endereço personalizado, QR Code e analytics de cada clique — sem guardar o IP de quem clicou.",
+                summary:
+                    "O mini-link é um encurtador de URLs que construí de ponta a ponta: uma API em NestJS que gera os links, responde o redirecionamento na raiz do domínio e registra cada clique, e um painel em React para criar, gerenciar e analisar os links. Vai além do link curto, com QR Code personalizável, estatísticas por dia, país, dispositivo e origem, planos com cota mensal, API pública com chaves de acesso e um painel administrativo com moderação de denúncias — tudo pensado para a LGPD.",
+                role: "Full-stack — produto, arquitetura, API, frontend e deploy",
+                repos: {
+                    backend: "Código da API",
+                    frontend: "Código do painel",
+                },
+                components: {
+                    shortener: {
+                        name: "Encurtamento & QR Code",
+                        desc: "Código gerado ou endereço personalizado com checagem de disponibilidade enquanto se digita, data de expiração e destino editável. Cada link ganha um QR Code com prévia, cores e tamanho ajustáveis e download em PNG ou SVG.",
+                        tags: ["Endereço personalizado", "Expiração", "QR Code PNG/SVG"],
+                    },
+                    redirect: {
+                        name: "Redirecionamento rastreado",
+                        desc: "O link curto responde na raiz do domínio com 302 sem cache, para que cada acesso seja contado e a troca de destino valha na hora. Pré-visualizações (HEAD) não contam como clique, robôs são identificados e links inexistentes, expirados ou bloqueados caem em páginas próprias.",
+                        tags: ["302 sem cache", "Detecção de robôs", "Rate limit"],
+                    },
+                    analytics: {
+                        name: "Analytics com privacidade",
+                        desc: "Gráfico de cliques por dia no fuso de quem consulta, números do período e rankings de país, dispositivo, navegador, sistema e origem. Visitantes únicos são contados com hash do IP e sal diário — o IP nunca é gravado, e da origem fica só o domínio.",
+                        tags: ["Cliques por dia", "GeoIP", "LGPD"],
+                    },
+                    saas: {
+                        name: "Planos & API pública",
+                        desc: "Planos Grátis, Pro e Business com cota mensal de links, recursos liberados por plano e histórico de analytics de 30 a 365 dias. Chaves de API com segredo exibido uma única vez e uma API v1 de links e estatísticas com limite de requisições por chave.",
+                        tags: ["3 planos", "Chaves de API", "API v1"],
+                    },
+                    admin: {
+                        name: "Administração & moderação",
+                        desc: "Painel com indicadores da plataforma, gestão de usuários e planos, bloqueio de links e fila de denúncias — qualquer pessoa pode denunciar um link abusivo pela página pública.",
+                        tags: ["Indicadores", "Denúncias", "Bloqueio de links"],
+                    },
+                },
+            },
         },
         header: {
             about: "Sobre",

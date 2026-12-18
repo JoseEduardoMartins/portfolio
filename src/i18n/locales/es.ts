@@ -197,6 +197,44 @@ const es = {
 
                 },
             },
+            miniLink: {
+                tagline:
+                    "SaaS de acortamiento de URLs: enlaces cortos con dirección personalizada, código QR y analítica de cada clic — sin guardar la IP de quien hizo clic.",
+                summary:
+                    "mini-link es un acortador de URLs que construí de punta a punta: una API en NestJS que genera los enlaces, responde la redirección en la raíz del dominio y registra cada clic, y un panel en React para crear, gestionar y analizar los enlaces. Va más allá del enlace corto, con código QR personalizable, estadísticas por día, país, dispositivo y origen, planes con cuota mensual, API pública con claves de acceso y un panel de administración con moderación de denuncias — todo pensado para la privacidad (LGPD).",
+                role: "Full-stack — producto, arquitectura, API, frontend y deploy",
+                repos: {
+                    backend: "Código de la API",
+                    frontend: "Código del panel",
+                },
+                components: {
+                    shortener: {
+                        name: "Acortamiento & código QR",
+                        desc: "Código generado o dirección personalizada con verificación de disponibilidad mientras se escribe, fecha de expiración y destino editable. Cada enlace tiene un código QR con vista previa, colores y tamaño ajustables y descarga en PNG o SVG.",
+                        tags: ["Dirección personalizada", "Expiración", "QR en PNG/SVG"],
+                    },
+                    redirect: {
+                        name: "Redirección rastreada",
+                        desc: "El enlace corto responde en la raíz del dominio con un 302 sin caché, para que cada acceso se cuente y el cambio de destino se aplique al instante. Las vistas previas (HEAD) no cuentan como clic, los bots se identifican y los enlaces inexistentes, expirados o bloqueados llevan a páginas propias.",
+                        tags: ["302 sin caché", "Detección de bots", "Rate limit"],
+                    },
+                    analytics: {
+                        name: "Analítica con privacidad",
+                        desc: "Gráfico de clics por día en la zona horaria de quien consulta, cifras del período y rankings de país, dispositivo, navegador, sistema y origen. Los visitantes únicos se cuentan con un hash de la IP con sal diaria — la IP nunca se guarda y del origen solo queda el dominio.",
+                        tags: ["Clics por día", "GeoIP", "LGPD"],
+                    },
+                    saas: {
+                        name: "Planes & API pública",
+                        desc: "Planes Gratis, Pro y Business con cuota mensual de enlaces, funciones según el plan e historial de analítica de 30 a 365 días. Claves de API cuyo secreto se muestra una sola vez y una API v1 de enlaces y estadísticas con límite de peticiones por clave.",
+                        tags: ["3 planes", "Claves de API", "API v1"],
+                    },
+                    admin: {
+                        name: "Administración & moderación",
+                        desc: "Panel con indicadores de la plataforma, gestión de usuarios y planes, bloqueo de enlaces y cola de denuncias — cualquiera puede denunciar un enlace abusivo desde una página pública.",
+                        tags: ["Indicadores", "Denuncias", "Bloqueo de enlaces"],
+                    },
+                },
+            },
         },
         header: {
             about: "Sobre mí",

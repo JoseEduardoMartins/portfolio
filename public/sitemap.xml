@@ -29,6 +29,10 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://eduardomartins.dev/work/mini-link</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://eduardomartins.dev/contact</loc>
     <priority>0.7</priority>
   </url>

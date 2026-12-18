@@ -196,6 +196,44 @@ const enUs = {
                     },
                 },
             },
+            miniLink: {
+                tagline:
+                    "A URL-shortening SaaS: short links with custom aliases, QR codes and analytics for every click — without storing the clicker's IP.",
+                summary:
+                    "mini-link is a URL shortener I built end to end: a NestJS API that creates the links, serves the redirect at the domain root and records every click, plus a React dashboard to create, manage and analyze links. It goes beyond the short link, with customizable QR codes, stats by day, country, device and referrer, plans with monthly quotas, a public API with access keys and an admin panel with abuse-report moderation — all designed with privacy (LGPD) in mind.",
+                role: "Full-stack — product, architecture, API, frontend and deploy",
+                repos: {
+                    backend: "API source",
+                    frontend: "Dashboard source",
+                },
+                components: {
+                    shortener: {
+                        name: "Shortening & QR codes",
+                        desc: "Generated codes or custom aliases with availability checked as you type, expiration dates and editable destinations. Every link gets a QR code with live preview, adjustable colors and size, and PNG or SVG download.",
+                        tags: ["Custom aliases", "Expiration", "PNG/SVG QR codes"],
+                    },
+                    redirect: {
+                        name: "Tracked redirects",
+                        desc: "Short links answer at the domain root with a non-cached 302, so every visit is counted and destination changes apply instantly. Link previews (HEAD) don't count as clicks, bots are detected, and missing, expired or blocked links land on dedicated pages.",
+                        tags: ["Non-cached 302", "Bot detection", "Rate limiting"],
+                    },
+                    analytics: {
+                        name: "Privacy-first analytics",
+                        desc: "Clicks-per-day chart in the viewer's time zone, period totals and rankings by country, device, browser, OS and referrer. Unique visitors are counted with a daily-salted IP hash — the IP is never stored, and only the referrer's domain is kept.",
+                        tags: ["Clicks per day", "GeoIP", "LGPD"],
+                    },
+                    saas: {
+                        name: "Plans & public API",
+                        desc: "Free, Pro and Business plans with monthly link quotas, plan-gated features and 30 to 365 days of analytics history. API keys whose secret is shown only once, and a v1 API for links and stats with per-key rate limits.",
+                        tags: ["3 plans", "API keys", "API v1"],
+                    },
+                    admin: {
+                        name: "Admin & moderation",
+                        desc: "Dashboard with platform metrics, user and plan management, link blocking and an abuse-report queue — anyone can report an abusive link through a public page.",
+                        tags: ["Metrics", "Abuse reports", "Link blocking"],
+                    },
+                },
+            },
         },
         header: {
             about: "About",
