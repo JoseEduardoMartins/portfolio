@@ -10,6 +10,7 @@ const Infinider = lazy(() => import("./pages/Work/Infinider"));
 const Chavetta = lazy(() => import("./pages/Work/Chavetta"));
 const TeamManager = lazy(() => import("./pages/Work/TeamManager"));
 const Kesia = lazy(() => import("./pages/Work/Kesia"));
+const MiniLink = lazy(() => import("./pages/Work/MiniLink"));
 const Contact = lazy(() => import("./pages/Contact"));
 
 const App = () => (
@@ -23,6 +24,7 @@ const App = () => (
         <Route path="/work/chavetta" element={<Chavetta />} />
         <Route path="/work/team-manager" element={<TeamManager />} />
         <Route path="/work/kesia" element={<Kesia />} />
+        <Route path="/work/mini-link" element={<MiniLink />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

@@ -4,6 +4,7 @@ import { landing as infiniderCover } from "../assets/works/infinider";
 import { landing as chavettaCover } from "../assets/works/chavetta";
 import { landing as teamManagerCover } from "../assets/works/team-manager";
 import { landing as kesiaCover } from "../assets/works/kesia";
+import { landing as miniLinkCover } from "../assets/works/mini-link";
 
 export interface WorkComponent {
   id: string;
@@ -17,6 +18,12 @@ export interface WorkComponent {
   linkLabelKey?: string;
 }
 
+export interface WorkRepo {
+  id: string;
+  url: string;
+  labelKey: string;
+}
+
 export interface Work {
   id: string;
   name: string;
@@ -24,6 +31,8 @@ export interface Work {
   year: string;
   typeKey: string;
   liveUrl?: string;
+  // Repositórios públicos do código, exibidos como botões no topo do case.
+  repos?: WorkRepo[];
   taglineKey: string;
   summaryKey: string;
   roleKey: string;
@@ -253,6 +262,73 @@ const works: Work[] = [
       },
     ],
     cover: kesiaCover,
+  },
+  {
+    id: "mini-link",
+    name: "mini-link",
+    route: "/work/mini-link",
+    year: "2026",
+    typeKey: "works.type",
+    repos: [
+      {
+        id: "backend",
+        url: "https://github.com/JoseEduardoMartins/mini-link-backend",
+        labelKey: "works.miniLink.repos.backend",
+      },
+      {
+        id: "frontend",
+        url: "https://github.com/JoseEduardoMartins/mini-link-frontend",
+        labelKey: "works.miniLink.repos.frontend",
+      },
+    ],
+    taglineKey: "works.miniLink.tagline",
+    summaryKey: "works.miniLink.summary",
+    roleKey: "works.miniLink.role",
+    stack: [
+      "NestJS",
+      "TypeORM",
+      "MySQL / TiDB",
+      "React",
+      "TypeScript",
+      "React Query",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Recharts",
+      "Swagger",
+    ],
+    components: [
+      {
+        id: "shortener",
+        nameKey: "works.miniLink.components.shortener.name",
+        descKey: "works.miniLink.components.shortener.desc",
+        tagsKey: "works.miniLink.components.shortener.tags",
+      },
+      {
+        id: "redirect",
+        nameKey: "works.miniLink.components.redirect.name",
+        descKey: "works.miniLink.components.redirect.desc",
+        tagsKey: "works.miniLink.components.redirect.tags",
+      },
+      {
+        id: "analytics",
+        nameKey: "works.miniLink.components.analytics.name",
+        descKey: "works.miniLink.components.analytics.desc",
+        tagsKey: "works.miniLink.components.analytics.tags",
+      },
+      {
+        id: "saas",
+        nameKey: "works.miniLink.components.saas.name",
+        descKey: "works.miniLink.components.saas.desc",
+        tagsKey: "works.miniLink.components.saas.tags",
+      },
+      {
+        id: "admin",
+        nameKey: "works.miniLink.components.admin.name",
+        descKey: "works.miniLink.components.admin.desc",
+        tagsKey: "works.miniLink.components.admin.tags",
+      },
+    ],
+    cover: miniLinkCover,
   },
 ];
 
