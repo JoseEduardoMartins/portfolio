@@ -1,3 +1,10 @@
+# [1.8.0](https://github.com/JoseEduardoMartins/portfolio/compare/v1.7.0...v1.8.0) (2026-12-22)
+
+
+### Features
+
+* **work:** link de produção no case do mini-link ([a8cfced](https://github.com/JoseEduardoMartins/portfolio/commit/a8cfcedbe0e887bd26a49b0e086f60279e38334f))
+
 # [1.7.0](https://github.com/JoseEduardoMartins/portfolio/compare/v1.6.1...v1.7.0) (2026-12-18)
 
 
