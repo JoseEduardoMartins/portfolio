@@ -5,7 +5,7 @@ import "../../i18n";
 import MiniLink from "./MiniLink";
 
 describe("MiniLink case study", () => {
-  it("renders the case, its modules and the repository links", () => {
+  it("renders the case, its modules, the live link and the repository links", () => {
     render(
       <MemoryRouter initialEntries={["/work/mini-link"]}>
         <MiniLink />
@@ -21,6 +21,7 @@ describe("MiniLink case study", () => {
     const hrefs = screen
       .getAllByRole("link")
       .map((link) => link.getAttribute("href"));
+    expect(hrefs).toContain("https://mini-link-frontend-eta.vercel.app/");
     expect(hrefs).toContain(
       "https://github.com/JoseEduardoMartins/mini-link-backend"
     );
