@@ -269,6 +269,7 @@ const works: Work[] = [
     route: "/work/mini-link",
     year: "2026",
     typeKey: "works.type",
+    liveUrl: "https://mini-link-frontend-eta.vercel.app/",
     repos: [
       {
         id: "backend",
