@@ -25,7 +25,7 @@ const ptBr = {
             work: {
                 title: "Trabalhos — Eduardo Martins",
                 description:
-                    "Produtos e projetos que construí de ponta a ponta, além de open-source no meu GitHub.",
+                    "Produtos que construí de ponta a ponta, bibliotecas e ferramentas open source e projetos para clientes.",
             },
             contact: {
                 title: "Contato — Eduardo Martins",
@@ -42,7 +42,26 @@ const ptBr = {
             work: {
                 eyebrow: "Trabalhos",
                 title: "Produtos & projetos",
-                intro: "Produtos reais que construí de ponta a ponta, além de projetos open-source no meu GitHub.",
+                intro: "Produtos que construí de ponta a ponta, bibliotecas e ferramentas open source e projetos sob medida para clientes.",
+                jumpTo: "Ir para a seção",
+                githubChip: "No GitHub",
+                sections: {
+                    product: {
+                        eyebrow: "Produtos",
+                        title: "Produtos que construí de ponta a ponta",
+                        intro: "SaaS e sistemas completos — do banco de dados à interface — pensados, desenhados e entregues por mim.",
+                    },
+                    openSource: {
+                        eyebrow: "Open source",
+                        title: "Bibliotecas & ferramentas",
+                        intro: "Código aberto para outras pessoas usarem: uma biblioteca publicada no npm e uma extensão para o desktop Linux.",
+                    },
+                    client: {
+                        eyebrow: "Clientes",
+                        title: "Projetos para clientes",
+                        intro: "Trabalhos sob medida, feitos para a marca e as necessidades de quem me contratou.",
+                    },
+                },
             },
         },
         works: {
