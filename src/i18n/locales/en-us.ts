@@ -25,7 +25,7 @@ const enUs = {
             work: {
                 title: "Work — Eduardo Martins",
                 description:
-                    "Products and projects I built end to end, plus open-source work on my GitHub.",
+                    "Products I built end to end, open-source libraries and tools, and client projects.",
             },
             contact: {
                 title: "Contact — Eduardo Martins",
@@ -42,7 +42,26 @@ const enUs = {
             work: {
                 eyebrow: "Work",
                 title: "Products & projects",
-                intro: "Real products I built end to end, plus open-source projects on my GitHub.",
+                intro: "Products I built end to end, open-source libraries and tools, and tailored projects for clients.",
+                jumpTo: "Jump to section",
+                githubChip: "On GitHub",
+                sections: {
+                    product: {
+                        eyebrow: "Products",
+                        title: "Products I built end to end",
+                        intro: "Complete SaaS products and systems — from the database to the interface — conceived, designed and shipped by me.",
+                    },
+                    openSource: {
+                        eyebrow: "Open source",
+                        title: "Libraries & tools",
+                        intro: "Open code for others to use: a library published on npm and an extension for the Linux desktop.",
+                    },
+                    client: {
+                        eyebrow: "Clients",
+                        title: "Client projects",
+                        intro: "Tailored work, built around the brand and needs of the people who hired me.",
+                    },
+                },
             },
         },
         works: {

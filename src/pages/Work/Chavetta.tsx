@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Reveal from "../../components/Reveal";
 import Icon from "../../components/Icon";
-import works from "../../data/works";
+import works, { workTypeKey } from "../../data/works";
 import useDocumentMeta from "../../hooks/useDocumentMeta";
 
 const chavetta = works.find((work) => work.id === "chavetta");
@@ -38,7 +38,7 @@ const Chavetta = () => {
 
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center py-[5px] px-3 text-[12.5px] font-medium text-accent bg-[var(--accent-soft)] border border-border rounded-full">
-            {t(chavetta.typeKey)}
+            {t(workTypeKey(chavetta))}
           </span>
           <span className="text-[13px] text-text-dim">{chavetta.year}</span>
         </div>

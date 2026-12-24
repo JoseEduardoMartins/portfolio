@@ -28,12 +28,27 @@ export interface WorkRepo {
   labelKey: string;
 }
 
+// Categoria define o selo do trabalho e a seção em que ele aparece em /work.
+export type WorkCategory = "product" | "openSource" | "client";
+
+// Ordem das seções em /work.
+export const workCategories: WorkCategory[] = ["product", "openSource", "client"];
+
+// Chave i18n do selo de cada categoria.
+const typeKeys: Record<WorkCategory, string> = {
+  product: "works.type",
+  openSource: "works.typeOpenSource",
+  client: "works.typeClient",
+};
+
+export const workTypeKey = (work: Work): string => typeKeys[work.category];
+
 export interface Work {
   id: string;
   name: string;
   route: string;
   year: string;
-  typeKey: string;
+  category: WorkCategory;
   liveUrl?: string;
   // Rótulo do botão de liveUrl (padrão: "Ver ao vivo"), ex.: "Ver no npm".
   liveLabelKey?: string;
@@ -55,7 +70,7 @@ const works: Work[] = [
     name: "Infinider",
     route: "/work/infinider",
     year: "2024",
-    typeKey: "works.type",
+    category: "product",
     taglineKey: "works.infinider.tagline",
     summaryKey: "works.infinider.summary",
     roleKey: "works.infinider.role",
@@ -117,7 +132,7 @@ const works: Work[] = [
     name: "Chavetta",
     route: "/work/chavetta",
     year: "2025",
-    typeKey: "works.type",
+    category: "product",
     liveUrl: "https://property-manager-frontend-eight.vercel.app/",
     taglineKey: "works.chavetta.tagline",
     summaryKey: "works.chavetta.summary",
@@ -177,7 +192,7 @@ const works: Work[] = [
     name: "Kit de Gestão de Equipes",
     route: "/work/team-manager",
     year: "2025",
-    typeKey: "works.type",
+    category: "product",
     liveUrl: "https://team-manager-frontend-sigma.vercel.app/",
     taglineKey: "works.teamManager.tagline",
     summaryKey: "works.teamManager.summary",
@@ -230,7 +245,7 @@ const works: Work[] = [
     name: "Portfólio · Kesia Silva",
     route: "/work/kesia",
     year: "2025",
-    typeKey: "works.typeClient",
+    category: "client",
     liveUrl: "https://portfolio-kesia-silva.vercel.app/",
     taglineKey: "works.kesia.tagline",
     summaryKey: "works.kesia.summary",
@@ -276,7 +291,7 @@ const works: Work[] = [
     name: "mini-link",
     route: "/work/mini-link",
     year: "2026",
-    typeKey: "works.type",
+    category: "product",
     liveUrl: "https://mini-link-frontend-eta.vercel.app/",
     repos: [
       {
@@ -344,7 +359,7 @@ const works: Work[] = [
     name: "react-step-flow",
     route: "/work/react-step-flow",
     year: "2026",
-    typeKey: "works.typeOpenSource",
+    category: "openSource",
     liveUrl: "https://www.npmjs.com/package/@jose-eduardo-martins/react-step-flow",
     liveLabelKey: "works.labels.viewNpm",
     repos: [
@@ -407,7 +422,7 @@ const works: Work[] = [
     name: "ubuntu-clip-history",
     route: "/work/ubuntu-clip-history",
     year: "2026",
-    typeKey: "works.typeOpenSource",
+    category: "openSource",
     repos: [
       {
         id: "source",
@@ -468,7 +483,7 @@ const works: Work[] = [
     name: "Daily Healthy Goals",
     route: "/work/daily-healthy-goals",
     year: "2026",
-    typeKey: "works.type",
+    category: "product",
     repos: [
       {
         id: "backend",
@@ -535,7 +550,7 @@ const works: Work[] = [
     name: "PackFlow",
     route: "/work/pack-flow",
     year: "2026",
-    typeKey: "works.type",
+    category: "product",
     taglineKey: "works.packFlow.tagline",
     summaryKey: "works.packFlow.summary",
     roleKey: "works.packFlow.role",

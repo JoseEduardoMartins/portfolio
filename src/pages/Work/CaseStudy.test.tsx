@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import i18n from "../../i18n";
-import works from "../../data/works";
+import works, { workTypeKey } from "../../data/works";
 import CaseStudy from "./CaseStudy";
 
 const renderCase = (workId: string) =>
@@ -85,7 +85,7 @@ describe("CaseStudy", () => {
       };
 
       for (const work of works) {
-        check(work.typeKey);
+        check(workTypeKey(work));
         check(work.taglineKey);
         check(work.summaryKey);
         check(work.roleKey);

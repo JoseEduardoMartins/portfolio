@@ -28,16 +28,13 @@ const WorkCard = ({ work }: WorkCardProps) => {
         </div>
 
         <div className="flex flex-col gap-5 p-7 sm:p-9">
-          <div className="flex items-center justify-between">
-            <span className="inline-flex items-center py-[5px] px-3 text-[12.5px] font-medium text-accent bg-[var(--accent-soft)] border border-border rounded-full">
-              {t(work.typeKey)}
-            </span>
+          {/* O tipo (produto, open source, cliente) já é o título da seção. */}
+          <div className="flex flex-col gap-1.5">
             <span className="text-[13px] text-text-dim">{work.year}</span>
+            <h3 className="font-display text-[clamp(1.7rem,3.5vw,2.3rem)] font-bold tracking-[-0.02em] text-text">
+              {work.name}
+            </h3>
           </div>
-
-          <h3 className="font-display text-[clamp(1.7rem,3.5vw,2.3rem)] font-bold tracking-[-0.02em] text-text">
-            {work.name}
-          </h3>
 
           <p className="text-[15.5px] leading-[1.6] text-text-muted">
             {t(work.taglineKey)}
