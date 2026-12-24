@@ -1,3 +1,10 @@
+# [1.10.0](https://github.com/JoseEduardoMartins/portfolio/compare/v1.9.0...v1.10.0) (2026-12-24)
+
+
+### Features
+
+* **work:** divide a página de trabalhos em produtos, open source e clientes ([74cd114](https://github.com/JoseEduardoMartins/portfolio/commit/74cd114ef34c4a02c202228747a0934b0ab3e958))
+
 # [1.9.0](https://github.com/JoseEduardoMartins/portfolio/compare/v1.8.0...v1.9.0) (2026-12-24)
 
 
