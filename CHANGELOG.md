@@ -1,3 +1,15 @@
+# [1.9.0](https://github.com/JoseEduardoMartins/portfolio/compare/v1.8.0...v1.9.0) (2026-12-24)
+
+
+### Bug Fixes
+
+* **work:** marca o PackFlow como produto próprio ([67a19a4](https://github.com/JoseEduardoMartins/portfolio/commit/67a19a4edf51187715f229de2c011ad4e84c9200))
+
+
+### Features
+
+* **work:** cases do react-step-flow, ubuntu-clip-history, Daily Healthy Goals e PackFlow ([a82a978](https://github.com/JoseEduardoMartins/portfolio/commit/a82a97853d998ff9919a51edfe1438fc1f3174d7))
+
 # [1.8.0](https://github.com/JoseEduardoMartins/portfolio/compare/v1.7.0...v1.8.0) (2026-12-22)
 
 
