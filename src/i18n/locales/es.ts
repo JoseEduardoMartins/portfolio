@@ -345,9 +345,9 @@ const es = {
             },
             packFlow: {
                 tagline:
-                    "ERP/CRM para una distribuidora de envases: pedidos en la calle, ruta de visitas, stock, fiado y compras en un solo sistema.",
+                    "ERP/CRM para distribuidoras de envases: pedidos en la calle, ruta de visitas, stock, fiado y compras en un solo sistema.",
                 summary:
-                    "PackFlow organiza la operación de una distribuidora y reventa de envases plásticos. El vendedor carga los pedidos desde el celular siguiendo la ruta de visitas del día; la entrega descuenta el stock; el fiado queda registrado por cliente; y las compras de reposición parten de sugerencias calculadas a partir del stock. La API en NestJS tiene dos perfiles de acceso — administrador y operador — y el frontend en React es mobile-first.",
+                    "PackFlow organiza la operación de distribuidoras y reventas de envases plásticos. El vendedor carga los pedidos desde el celular siguiendo la ruta de visitas del día; la entrega descuenta el stock; el fiado queda registrado por cliente; y las compras de reposición parten de sugerencias calculadas a partir del stock. La API en NestJS tiene dos perfiles de acceso — administrador y operador — y el frontend en React es mobile-first.",
                 role: "Full-stack — producto, API y frontend",
                 components: {
                     sales: {

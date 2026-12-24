@@ -344,9 +344,9 @@ const enUs = {
             },
             packFlow: {
                 tagline:
-                    "An ERP/CRM for a packaging distributor: field orders, visit routes, stock, store credit and purchasing in one system.",
+                    "An ERP/CRM for packaging distributors: field orders, visit routes, stock, store credit and purchasing in one system.",
                 summary:
-                    "PackFlow runs the operation of a plastic-packaging distributor and reseller. Sales reps enter orders on their phones while following the day's visit route; deliveries deduct stock; store credit is tracked per customer; and restocking purchases start from suggestions computed from stock levels. The NestJS API has two access profiles — admin and operator — and the React frontend is mobile-first.",
+                    "PackFlow runs the operation of plastic-packaging distributors and resellers. Sales reps enter orders on their phones while following the day's visit route; deliveries deduct stock; store credit is tracked per customer; and restocking purchases start from suggestions computed from stock levels. The NestJS API has two access profiles — admin and operator — and the React frontend is mobile-first.",
                 role: "Full-stack — product, API and frontend",
                 components: {
                     sales: {

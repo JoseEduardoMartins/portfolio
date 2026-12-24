@@ -535,7 +535,7 @@ const works: Work[] = [
     name: "PackFlow",
     route: "/work/pack-flow",
     year: "2026",
-    typeKey: "works.typeClient",
+    typeKey: "works.type",
     taglineKey: "works.packFlow.tagline",
     summaryKey: "works.packFlow.summary",
     roleKey: "works.packFlow.role",
