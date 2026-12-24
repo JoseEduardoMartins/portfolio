@@ -5,6 +5,10 @@ import { landing as chavettaCover } from "../assets/works/chavetta";
 import { landing as teamManagerCover } from "../assets/works/team-manager";
 import { landing as kesiaCover } from "../assets/works/kesia";
 import { landing as miniLinkCover } from "../assets/works/mini-link";
+import { landing as reactStepFlowCover } from "../assets/works/react-step-flow";
+import { landing as clipHistoryCover } from "../assets/works/ubuntu-clip-history";
+import { landing as dailyHealthyGoalsCover } from "../assets/works/daily-healthy-goals";
+import { landing as packFlowCover } from "../assets/works/pack-flow";
 
 export interface WorkComponent {
   id: string;
@@ -31,11 +35,15 @@ export interface Work {
   year: string;
   typeKey: string;
   liveUrl?: string;
+  // Rótulo do botão de liveUrl (padrão: "Ver ao vivo"), ex.: "Ver no npm".
+  liveLabelKey?: string;
   // Repositórios públicos do código, exibidos como botões no topo do case.
   repos?: WorkRepo[];
   taglineKey: string;
   summaryKey: string;
   roleKey: string;
+  // Título da grade de componentes (padrão: "Módulos do sistema").
+  modulesTitleKey?: string;
   stack: string[];
   components: WorkComponent[];
   cover: string;
@@ -330,6 +338,253 @@ const works: Work[] = [
       },
     ],
     cover: miniLinkCover,
+  },
+  {
+    id: "react-step-flow",
+    name: "react-step-flow",
+    route: "/work/react-step-flow",
+    year: "2026",
+    typeKey: "works.typeOpenSource",
+    liveUrl: "https://www.npmjs.com/package/@jose-eduardo-martins/react-step-flow",
+    liveLabelKey: "works.labels.viewNpm",
+    repos: [
+      {
+        id: "source",
+        url: "https://github.com/JoseEduardoMartins/react-step-flow",
+        labelKey: "works.labels.repoSource",
+      },
+    ],
+    taglineKey: "works.reactStepFlow.tagline",
+    summaryKey: "works.reactStepFlow.summary",
+    roleKey: "works.reactStepFlow.role",
+    modulesTitleKey: "works.labels.featuresTitle",
+    stack: [
+      "React 19",
+      "TypeScript",
+      "Floating UI",
+      "useSyncExternalStore",
+      "tsup",
+      "Vitest",
+      "Storybook",
+      "semantic-release",
+    ],
+    components: [
+      {
+        id: "headless",
+        nameKey: "works.reactStepFlow.components.headless.name",
+        descKey: "works.reactStepFlow.components.headless.desc",
+        tagsKey: "works.reactStepFlow.components.headless.tags",
+      },
+      {
+        id: "slots",
+        nameKey: "works.reactStepFlow.components.slots.name",
+        descKey: "works.reactStepFlow.components.slots.desc",
+        tagsKey: "works.reactStepFlow.components.slots.tags",
+      },
+      {
+        id: "flows",
+        nameKey: "works.reactStepFlow.components.flows.name",
+        descKey: "works.reactStepFlow.components.flows.desc",
+        tagsKey: "works.reactStepFlow.components.flows.tags",
+      },
+      {
+        id: "persistence",
+        nameKey: "works.reactStepFlow.components.persistence.name",
+        descKey: "works.reactStepFlow.components.persistence.desc",
+        tagsKey: "works.reactStepFlow.components.persistence.tags",
+      },
+      {
+        id: "a11y",
+        nameKey: "works.reactStepFlow.components.a11y.name",
+        descKey: "works.reactStepFlow.components.a11y.desc",
+        tagsKey: "works.reactStepFlow.components.a11y.tags",
+      },
+    ],
+    cover: reactStepFlowCover,
+  },
+  {
+    id: "ubuntu-clip-history",
+    name: "ubuntu-clip-history",
+    route: "/work/ubuntu-clip-history",
+    year: "2026",
+    typeKey: "works.typeOpenSource",
+    repos: [
+      {
+        id: "source",
+        url: "https://github.com/JoseEduardoMartins/ubuntu-clip-history",
+        labelKey: "works.labels.repoSource",
+      },
+    ],
+    taglineKey: "works.clipHistory.tagline",
+    summaryKey: "works.clipHistory.summary",
+    roleKey: "works.clipHistory.role",
+    modulesTitleKey: "works.labels.featuresTitle",
+    stack: [
+      "GJS",
+      "GNOME Shell",
+      "Clutter / St",
+      "D-Bus",
+      "GPaste",
+      "Wayland",
+      "gettext",
+      "GitHub Actions",
+    ],
+    components: [
+      {
+        id: "integration",
+        nameKey: "works.clipHistory.components.integration.name",
+        descKey: "works.clipHistory.components.integration.desc",
+        tagsKey: "works.clipHistory.components.integration.tags",
+      },
+      {
+        id: "paste",
+        nameKey: "works.clipHistory.components.paste.name",
+        descKey: "works.clipHistory.components.paste.desc",
+        tagsKey: "works.clipHistory.components.paste.tags",
+      },
+      {
+        id: "picker",
+        nameKey: "works.clipHistory.components.picker.name",
+        descKey: "works.clipHistory.components.picker.desc",
+        tagsKey: "works.clipHistory.components.picker.tags",
+      },
+      {
+        id: "privacy",
+        nameKey: "works.clipHistory.components.privacy.name",
+        descKey: "works.clipHistory.components.privacy.desc",
+        tagsKey: "works.clipHistory.components.privacy.tags",
+      },
+      {
+        id: "quality",
+        nameKey: "works.clipHistory.components.quality.name",
+        descKey: "works.clipHistory.components.quality.desc",
+        tagsKey: "works.clipHistory.components.quality.tags",
+      },
+    ],
+    cover: clipHistoryCover,
+  },
+  {
+    id: "daily-healthy-goals",
+    name: "Daily Healthy Goals",
+    route: "/work/daily-healthy-goals",
+    year: "2026",
+    typeKey: "works.type",
+    repos: [
+      {
+        id: "backend",
+        url: "https://github.com/JoseEduardoMartins/daily-healthy-goals-backend",
+        labelKey: "works.labels.repoBackend",
+      },
+      {
+        id: "frontend",
+        url: "https://github.com/JoseEduardoMartins/daily-healthy-goals-frontend",
+        labelKey: "works.labels.repoFrontend",
+      },
+    ],
+    taglineKey: "works.dailyHealthyGoals.tagline",
+    summaryKey: "works.dailyHealthyGoals.summary",
+    roleKey: "works.dailyHealthyGoals.role",
+    stack: [
+      "NestJS",
+      "TypeORM",
+      "MySQL",
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Stripe",
+      "i18next",
+      "Docker",
+    ],
+    components: [
+      {
+        id: "checkin",
+        nameKey: "works.dailyHealthyGoals.components.checkin.name",
+        descKey: "works.dailyHealthyGoals.components.checkin.desc",
+        tagsKey: "works.dailyHealthyGoals.components.checkin.tags",
+      },
+      {
+        id: "goals",
+        nameKey: "works.dailyHealthyGoals.components.goals.name",
+        descKey: "works.dailyHealthyGoals.components.goals.desc",
+        tagsKey: "works.dailyHealthyGoals.components.goals.tags",
+      },
+      {
+        id: "plans",
+        nameKey: "works.dailyHealthyGoals.components.plans.name",
+        descKey: "works.dailyHealthyGoals.components.plans.desc",
+        tagsKey: "works.dailyHealthyGoals.components.plans.tags",
+      },
+      {
+        id: "guest",
+        nameKey: "works.dailyHealthyGoals.components.guest.name",
+        descKey: "works.dailyHealthyGoals.components.guest.desc",
+        tagsKey: "works.dailyHealthyGoals.components.guest.tags",
+      },
+      {
+        id: "admin",
+        nameKey: "works.dailyHealthyGoals.components.admin.name",
+        descKey: "works.dailyHealthyGoals.components.admin.desc",
+        tagsKey: "works.dailyHealthyGoals.components.admin.tags",
+      },
+    ],
+    cover: dailyHealthyGoalsCover,
+  },
+  {
+    id: "pack-flow",
+    name: "PackFlow",
+    route: "/work/pack-flow",
+    year: "2026",
+    typeKey: "works.type",
+    taglineKey: "works.packFlow.tagline",
+    summaryKey: "works.packFlow.summary",
+    roleKey: "works.packFlow.role",
+    stack: [
+      "NestJS",
+      "TypeORM",
+      "MySQL",
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "React Query",
+      "Zustand",
+      "Zod",
+    ],
+    components: [
+      {
+        id: "sales",
+        nameKey: "works.packFlow.components.sales.name",
+        descKey: "works.packFlow.components.sales.desc",
+        tagsKey: "works.packFlow.components.sales.tags",
+      },
+      {
+        id: "stock",
+        nameKey: "works.packFlow.components.stock.name",
+        descKey: "works.packFlow.components.stock.desc",
+        tagsKey: "works.packFlow.components.stock.tags",
+      },
+      {
+        id: "credit",
+        nameKey: "works.packFlow.components.credit.name",
+        descKey: "works.packFlow.components.credit.desc",
+        tagsKey: "works.packFlow.components.credit.tags",
+      },
+      {
+        id: "purchasing",
+        nameKey: "works.packFlow.components.purchasing.name",
+        descKey: "works.packFlow.components.purchasing.desc",
+        tagsKey: "works.packFlow.components.purchasing.tags",
+      },
+      {
+        id: "access",
+        nameKey: "works.packFlow.components.access.name",
+        descKey: "works.packFlow.components.access.desc",
+        tagsKey: "works.packFlow.components.access.tags",
+      },
+    ],
+    cover: packFlowCover,
   },
 ];
 

@@ -5,23 +5,27 @@ import Icon from "../../components/Icon";
 import works from "../../data/works";
 import useDocumentMeta from "../../hooks/useDocumentMeta";
 
-const miniLink = works.find((work) => work.id === "mini-link");
-
 const linkButtonBase =
   "inline-flex items-center gap-2 py-2.5 px-4 rounded-xl text-[14px] font-semibold transition-[transform,border-color,color,background] duration-200 ease-[var(--ease)] [&_svg]:w-4 [&_svg]:h-4";
 
-const MiniLink = () => {
+interface CaseStudyProps {
+  workId: string;
+}
+
+// Página de case genérica: tudo vem de `works` (dados) e do i18n (textos).
+const CaseStudy = ({ workId }: CaseStudyProps) => {
   const { t } = useTranslation();
+  const work = works.find((item) => item.id === workId);
   useDocumentMeta({
-    title: miniLink
-      ? `${miniLink.name} — Eduardo Martins`
+    title: work
+      ? `${work.name} — Eduardo Martins`
       : t("seo.work.title"),
-    description: miniLink ? t(miniLink.taglineKey) : undefined,
+    description: work ? t(work.taglineKey) : undefined,
   });
 
-  if (!miniLink) return null;
+  if (!work) return null;
 
-  const isOdd = miniLink.components.length % 2 === 1;
+  const isOdd = work.components.length % 2 === 1;
 
   return (
     <article className="max-w-[980px] mx-auto px-6 pt-[calc(70px+clamp(2.5rem,7vw,5rem))] pb-24 flex flex-col gap-[clamp(3rem,7vw,5rem)]">
@@ -38,32 +42,32 @@ const MiniLink = () => {
 
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center py-[5px] px-3 text-[12.5px] font-medium text-accent bg-[var(--accent-soft)] border border-border rounded-full">
-            {t(miniLink.typeKey)}
+            {t(work.typeKey)}
           </span>
-          <span className="text-[13px] text-text-dim">{miniLink.year}</span>
+          <span className="text-[13px] text-text-dim">{work.year}</span>
         </div>
 
         <h1 className="font-display text-[clamp(2.6rem,8vw,4.6rem)] leading-[0.98] font-bold tracking-[-0.03em] text-text">
-          {miniLink.name}
+          {work.name}
         </h1>
         <p className="max-w-[60ch] text-[clamp(1.1rem,2.4vw,1.35rem)] leading-[1.55] text-text-muted">
-          {t(miniLink.taglineKey)}
+          {t(work.taglineKey)}
         </p>
 
-        {(miniLink.liveUrl || miniLink.repos?.length) && (
+        {(work.liveUrl || (work.repos?.length ?? 0) > 0) && (
           <div className="flex flex-wrap gap-3">
-            {miniLink.liveUrl && (
+            {work.liveUrl && (
               <a
                 className={`${linkButtonBase} text-bg bg-accent border border-accent hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-12px_rgba(47,91,255,0.6)]`}
-                href={miniLink.liveUrl}
+                href={work.liveUrl}
                 target="_blank"
                 rel="noreferrer"
               >
-                {t("works.labels.visitSite")}
+                {t(work.liveLabelKey ?? "works.labels.visitSite")}
                 <Icon size="small">arrowUpRight</Icon>
               </a>
             )}
-            {miniLink.repos?.map((repo) => (
+            {work.repos?.map((repo) => (
               <a
                 key={repo.id}
                 className={`${linkButtonBase} text-text bg-transparent border border-border-strong hover:-translate-y-0.5 hover:border-accent hover:text-accent`}
@@ -86,7 +90,7 @@ const MiniLink = () => {
             {t("works.labels.aboutTitle")}
           </h2>
           <p className="text-[16px] leading-[1.7] text-text-muted">
-            {t(miniLink.summaryKey)}
+            {t(work.summaryKey)}
           </p>
         </div>
 
@@ -96,7 +100,7 @@ const MiniLink = () => {
               {t("works.labels.roleLabel")}
             </span>
             <span className="text-[15px] text-text">
-              {t(miniLink.roleKey)}
+              {t(work.roleKey)}
             </span>
           </div>
           <div className="flex flex-col gap-2.5">
@@ -104,7 +108,7 @@ const MiniLink = () => {
               {t("works.labels.stackLabel")}
             </span>
             <div className="flex flex-wrap gap-1.5">
-              {miniLink.stack.map((tech) => (
+              {work.stack.map((tech) => (
                 <span
                   key={tech}
                   className="py-[3px] px-[9px] text-[11.5px] font-medium text-text-muted bg-surface-2 border border-border rounded-md"
@@ -120,14 +124,14 @@ const MiniLink = () => {
       {/* Módulos do sistema */}
       <Reveal className="flex flex-col gap-6">
         <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-text">
-          {t("works.labels.modulesTitle")}
+          {t(work.modulesTitleKey ?? "works.labels.modulesTitle")}
         </h2>
         <div className="grid gap-4 md:grid-cols-2">
-          {miniLink.components.map((component, index) => (
+          {work.components.map((component, index) => (
             <div
               key={component.id}
               className={`flex flex-col gap-4 p-6 bg-surface border border-border rounded-[var(--radius)] ${
-                isOdd && index === miniLink.components.length - 1
+                isOdd && index === work.components.length - 1
                   ? "md:col-span-2"
                   : ""
               }`}
@@ -172,4 +176,4 @@ const MiniLink = () => {
   );
 };
 
-export default MiniLink;
+export default CaseStudy;

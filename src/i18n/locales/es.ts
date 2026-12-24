@@ -48,6 +48,7 @@ const es = {
         works: {
             type: "Producto propio",
             typeClient: "Proyecto de cliente",
+            typeOpenSource: "Open source",
             viewCase: "Ver caso de estudio",
             labels: {
                 back: "Trabajos",
@@ -57,6 +58,11 @@ const es = {
                 modulesTitle: "Módulos del sistema",
                 builtTitle: "Lo que construí",
                 visitSite: "Ver en vivo",
+                viewNpm: "Ver en npm",
+                featuresTitle: "Funciones principales",
+                repoSource: "Código en GitHub",
+                repoBackend: "Código de la API",
+                repoFrontend: "Código del frontend",
             },
             infinider: {
                 tagline:
@@ -232,6 +238,142 @@ const es = {
                         name: "Administración & moderación",
                         desc: "Panel con indicadores de la plataforma, gestión de usuarios y planes, bloqueo de enlaces y cola de denuncias — cualquiera puede denunciar un enlace abusivo desde una página pública.",
                         tags: ["Indicadores", "Denuncias", "Bloqueo de enlaces"],
+                    },
+                },
+            },
+            reactStepFlow: {
+                tagline:
+                    "Biblioteca React headless y tipada para tours guiados y onboarding — publicada en npm, con un core sin React y accesibilidad nativa.",
+                summary:
+                    "react-step-flow es una biblioteca open source que publiqué en npm para crear tours guiados, walkthroughs y onboarding en apps React — en la línea de React Joyride y Shepherd.js, pero headless: toda la lógica vive en un core puro, sin React, y la interfaz es 100% reemplazable. La API pública está totalmente tipada, la suite de tests corre en Vitest, los escenarios están documentados en Storybook y cada versión sale automáticamente con semantic-release.",
+                role: "Autor y mantenedor — API, arquitectura, tests y publicación",
+                components: {
+                    headless: {
+                        name: "Core headless y tipado",
+                        desc: "El motor — store, navegación, registro de elementos y eventos tipados — no depende de React ni toca el DOM. React se suscribe con useSyncExternalStore y selectores acotados, así que iniciar un tour no vuelve a renderizar toda la app.",
+                        tags: ["Headless", "useSyncExternalStore", "TypeScript"],
+                    },
+                    slots: {
+                        name: "Slots y temas",
+                        desc: "Tooltip, overlay y spotlight son slots: cualquiera se reemplaza por un componente propio sin tocar la lógica. El tooltip por defecto lee CSS custom properties, así que un tema oscuro no requiere código, y el posicionamiento usa Floating UI.",
+                        tags: ["Slots", "CSS variables", "Floating UI"],
+                    },
+                    flows: {
+                        name: "Flujos dinámicos y multipágina",
+                        desc: "Los pasos se pueden agregar, quitar o editar con el tour en marcha. Un mismo flujo recorre varias rutas con metadata tipado, sin acoplar la biblioteca a un router, y eventos y callbacks avisan cada cambio de paso.",
+                        tags: ["Flujos dinámicos", "Multirruta", "Eventos"],
+                    },
+                    persistence: {
+                        name: "Persistencia",
+                        desc: "Un tour completado no vuelve a aparecer; basta subir la versión del flujo para mostrarlo tras un cambio. El almacenamiento es un adapter enchufable — localStorage por defecto o tu propio servidor.",
+                        tags: ["localStorage", "Versión por flujo", "Adapter"],
+                    },
+                    a11y: {
+                        name: "Accesibilidad",
+                        desc: "Foco atrapado en el tooltip, Esc para cerrar y foco devuelto al terminar. El tooltip es un dialog con ids únicos por instancia — seguro con micro-frontends — y una región aria-live anuncia “Paso X de N”, con texto localizable.",
+                        tags: ["Focus trap", "ARIA", "Lectores de pantalla"],
+                    },
+                },
+            },
+            clipHistory: {
+                tagline:
+                    "Extensión de GNOME Shell que lleva el historial del portapapeles del Win+V a Ubuntu en Wayland: Super+V, eliges y pegas.",
+                summary:
+                    "Ubuntu con Wayland no tiene un equivalente al Win+V de Windows. ubuntu-clip-history lo resuelve como una extensión de GNOME Shell: Super+V abre, junto al cursor de texto, un popup con todo lo copiado — textos e imágenes — y el elemento elegido se pega automáticamente. El historial viene del daemon de GPaste por D-Bus, sin robar el foco del teclado, y el pegado ocurre dentro del propio Shell, sin herramientas externas.",
+                role: "Autor — arquitectura, desarrollo, tests y CI",
+                components: {
+                    integration: {
+                        name: "Historial sin robar el foco",
+                        desc: "En Wayland, leer el portapapeles desde fuera del compositor obliga a tomar el foco del teclado — la app en uso parpadea y los menús abiertos se cierran. La extensión solo escucha la señal D-Bus de GPaste y lee sus elementos, sin tocar nunca el foco.",
+                        tags: ["Wayland", "D-Bus", "GPaste"],
+                    },
+                    paste: {
+                        name: "Pegado automático",
+                        desc: "Al elegir un elemento, se vuelve a copiar y se inyecta Ctrl+V con un teclado virtual de Clutter en la ventana que tenía el foco. En terminales, la extensión reconoce la ventana y usa Ctrl+Shift+V.",
+                        tags: ["Clutter", "Teclado virtual", "Terminales"],
+                    },
+                    picker: {
+                        name: "Popup en el cursor",
+                        desc: "El popup se abre en el cursor de texto, con búsqueda al escribir, navegación por teclado, miniaturas de imágenes, elementos fijados que nunca caducan y borrado individual o total con confirmación. Sigue el tema claro u oscuro del sistema.",
+                        tags: ["Búsqueda", "Fijados", "Tema claro/oscuro"],
+                    },
+                    privacy: {
+                        name: "Contraseñas protegidas",
+                        desc: "Los elementos que GPaste marca como contraseña aparecen enmascarados: el valor nunca se muestra ni entra en la búsqueda — solo se vuelve a copiar al elegirlo.",
+                        tags: ["Enmascarado", "Privacidad"],
+                    },
+                    quality: {
+                        name: "Tests, traducciones y CI",
+                        desc: "La lógica pura vive en módulos probados con gjs, incluida la capa D-Bus, que es inyectable. La interfaz se traduce con gettext y el CI falla si alguna cadena queda sin traducir. El atajo se puede cambiar en las preferencias.",
+                        tags: ["Tests con gjs", "gettext", "GitHub Actions"],
+                    },
+                },
+            },
+            dailyHealthyGoals: {
+                tagline:
+                    "App de salud que arma las metas del día — alimentación y ejercicio — según cómo te sientes.",
+                summary:
+                    "Daily Healthy Goals parte de un check-in simple — ¿cómo te sientes hoy? — y genera las metas del día: comidas organizadas por momento y adecuadas a la edad, y ejercicios con series, repeticiones y descanso. Lo que cada persona puede ver depende de su plan de suscripción, pagado con Stripe, y quien solo quiere probar puede usarla como visitante, sin registrarse. Construí la API en NestJS y la app en React, con panel de administración e interfaz en tres idiomas.",
+                role: "Full-stack — producto, API, frontend y pagos",
+                components: {
+                    checkin: {
+                        name: "Check-in diario",
+                        desc: "La persona elige cómo está ese día — con dolor, hinchada, normal… — y la API genera el plan correspondiente. Hay un check-in por día; rehacerlo borra en cascada las metas anteriores.",
+                        tags: ["Estado del día", "Plan generado", "1 por día"],
+                    },
+                    goals: {
+                        name: "Metas de alimentación y ejercicio",
+                        desc: "Comidas por momento del día, filtradas por rango de edad, con recetas e ingredientes, y ejercicios con prescripción de series, repeticiones y descanso. Cada meta se marca como cumplida a lo largo del día.",
+                        tags: ["Comidas", "Prescripción", "Progreso"],
+                    },
+                    plans: {
+                        name: "Planes y pagos",
+                        desc: "Tipos de usuario y planes bronce, plata y oro definen qué alimentos y ejercicios están disponibles. El pago pasa por Stripe Checkout y un webhook activa el plan en cuanto se confirma.",
+                        tags: ["Stripe Checkout", "Webhook", "Bronce · Plata · Oro"],
+                    },
+                    guest: {
+                        name: "Modo visitante y biblioteca",
+                        desc: "Los visitantes obtienen un plan temporal sin nada guardado en la base de datos — sus metas quedan en el navegador. La biblioteca reúne alimentos y ejercicios con filtros.",
+                        tags: ["Sin registro", "Biblioteca", "Filtros"],
+                    },
+                    admin: {
+                        name: "Administración e idiomas",
+                        desc: "Panel con métricas y CRUD de usuarios (con soft delete), alimentos, ejercicios y planes. La interfaz está en portugués, inglés y español, con componentes organizados en Atomic Design.",
+                        tags: ["Métricas", "CRUD", "pt · en · es"],
+                    },
+                },
+            },
+            packFlow: {
+                tagline:
+                    "ERP/CRM para distribuidoras de envases: pedidos en la calle, ruta de visitas, stock, fiado y compras en un solo sistema.",
+                summary:
+                    "PackFlow organiza la operación de distribuidoras y reventas de envases plásticos. El vendedor carga los pedidos desde el celular siguiendo la ruta de visitas del día; la entrega descuenta el stock; el fiado queda registrado por cliente; y las compras de reposición parten de sugerencias calculadas a partir del stock. La API en NestJS tiene dos perfiles de acceso — administrador y operador — y el frontend en React es mobile-first.",
+                role: "Full-stack — producto, API y frontend",
+                components: {
+                    sales: {
+                        name: "Pedidos y ruta del día",
+                        desc: "Los clientes con día fijo de visita forman la ruta del día. Los pedidos se cargan desde el celular, pasan por estados hasta la entrega, y la entrega descuenta el stock.",
+                        tags: ["Mobile-first", "Ruta de visitas", "Estado del pedido"],
+                    },
+                    stock: {
+                        name: "Stock y kardex",
+                        desc: "Productos con unidad de medida, costo, precio de venta y stock mínimo y máximo. Cada entrada y salida queda como movimiento en el kardex, con ajuste por conteo físico, siempre dentro de una transacción.",
+                        tags: ["Kardex", "Mínimo/máximo", "Transaccional"],
+                    },
+                    credit: {
+                        name: "Fiado",
+                        desc: "Ventas fiadas por cliente, con límite de crédito y cancelación rápida; el total pendiente aparece en el panel.",
+                        tags: ["Límite de fiado", "Cancelación"],
+                    },
+                    purchasing: {
+                        name: "Compras y proveedores",
+                        desc: "Proveedores vinculados a los productos que venden. La orden de compra nace de la sugerencia — lo que está por debajo del mínimo, completado hasta el máximo — y pasa por control en la recepción y validación financiera.",
+                        tags: ["Sugerencia de compra", "Control de recepción", "Cuentas por pagar"],
+                    },
+                    access: {
+                        name: "Panel y perfiles de acceso",
+                        desc: "La home resume el día: ruta, stock bajo, fiado y cuentas por pagar. El administrador tiene acceso total y el operador queda limitado a la operación, con RBAC en guards globales y sesión con refresh token.",
+                        tags: ["RBAC", "JWT + refresh", "Resumen del día"],
                     },
                 },
             },

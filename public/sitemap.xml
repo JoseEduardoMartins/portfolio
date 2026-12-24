@@ -33,6 +33,22 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://eduardomartins.dev/work/react-step-flow</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://eduardomartins.dev/work/ubuntu-clip-history</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://eduardomartins.dev/work/daily-healthy-goals</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://eduardomartins.dev/work/pack-flow</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://eduardomartins.dev/contact</loc>
     <priority>0.7</priority>
   </url>

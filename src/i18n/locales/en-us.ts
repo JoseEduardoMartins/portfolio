@@ -48,6 +48,7 @@ const enUs = {
         works: {
             type: "Own product",
             typeClient: "Client project",
+            typeOpenSource: "Open source",
             viewCase: "View case study",
             labels: {
                 back: "Work",
@@ -57,6 +58,11 @@ const enUs = {
                 modulesTitle: "System modules",
                 builtTitle: "What I built",
                 visitSite: "View live",
+                viewNpm: "View on npm",
+                featuresTitle: "Key features",
+                repoSource: "Source on GitHub",
+                repoBackend: "API source",
+                repoFrontend: "Frontend source",
             },
             infinider: {
                 tagline:
@@ -231,6 +237,142 @@ const enUs = {
                         name: "Admin & moderation",
                         desc: "Dashboard with platform metrics, user and plan management, link blocking and an abuse-report queue — anyone can report an abusive link through a public page.",
                         tags: ["Metrics", "Abuse reports", "Link blocking"],
+                    },
+                },
+            },
+            reactStepFlow: {
+                tagline:
+                    "A headless, type-safe React library for guided tours and onboarding — published on npm, with a React-free core and built-in accessibility.",
+                summary:
+                    "react-step-flow is an open-source library I published on npm for building guided tours, walkthroughs and onboarding in React apps — in the spirit of React Joyride and Shepherd.js, but headless: all the logic lives in a pure, React-free core and the UI is fully replaceable. The public API is fully typed, the test suite runs on Vitest, every scenario is documented in Storybook and each version ships automatically with semantic-release.",
+                role: "Author and maintainer — API, architecture, testing and publishing",
+                components: {
+                    headless: {
+                        name: "Headless, typed core",
+                        desc: "The engine — store, navigation, element registry and typed events — doesn't depend on React or touch the DOM. React subscribes through useSyncExternalStore with narrow selectors, so starting a tour never re-renders the whole app.",
+                        tags: ["Headless", "useSyncExternalStore", "TypeScript"],
+                    },
+                    slots: {
+                        name: "Slots & theming",
+                        desc: "Tooltip, overlay and spotlight are slots: swap any of them for your own component without touching the logic. The default tooltip reads CSS custom properties, so a dark theme needs no code, and positioning uses Floating UI.",
+                        tags: ["Slots", "CSS variables", "Floating UI"],
+                    },
+                    flows: {
+                        name: "Dynamic & multi-page flows",
+                        desc: "Steps can be added, removed or edited while a tour is running. A single flow can span several routes through typed metadata, with no router coupling, and events and callbacks report every step change.",
+                        tags: ["Dynamic flows", "Multi-route", "Events"],
+                    },
+                    persistence: {
+                        name: "Persistence",
+                        desc: "A completed tour doesn't show up again; bump the flow's version to show it after a change. Storage is a pluggable adapter — localStorage by default, or your own server.",
+                        tags: ["localStorage", "Per-flow version", "Adapter"],
+                    },
+                    a11y: {
+                        name: "Accessibility",
+                        desc: "Focus is trapped in the tooltip, Escape closes it and focus returns when the tour ends. The tooltip is a dialog with per-instance ids — safe with micro-frontends — and an aria-live region announces “Step X of N”, with localizable text.",
+                        tags: ["Focus trap", "ARIA", "Screen readers"],
+                    },
+                },
+            },
+            clipHistory: {
+                tagline:
+                    "A GNOME Shell extension that brings Windows' Win+V clipboard history to Ubuntu on Wayland: press Super+V, pick, paste.",
+                summary:
+                    "Ubuntu on Wayland has no equivalent to Windows' Win+V. ubuntu-clip-history fills that gap as a GNOME Shell extension: Super+V opens a popup at the text cursor with everything you've copied — text and images — and the chosen item is pasted back automatically. The history comes from the GPaste daemon over D-Bus, without stealing keyboard focus, and pasting happens inside the Shell itself, with no external tools.",
+                role: "Author — architecture, development, testing and CI",
+                components: {
+                    integration: {
+                        name: "History without stealing focus",
+                        desc: "On Wayland, reading the clipboard from outside the compositor means grabbing keyboard focus — the app in use flickers and open menus close. The extension only listens to GPaste's D-Bus signal and reads its items, never touching focus.",
+                        tags: ["Wayland", "D-Bus", "GPaste"],
+                    },
+                    paste: {
+                        name: "Automatic paste",
+                        desc: "When you pick an item, it's copied again and Ctrl+V is injected through a Clutter virtual keyboard into the window that had focus. In terminals, the extension recognizes the window and sends Ctrl+Shift+V instead.",
+                        tags: ["Clutter", "Virtual keyboard", "Terminals"],
+                    },
+                    picker: {
+                        name: "Popup at the cursor",
+                        desc: "The popup opens at the text cursor, with type-to-search, keyboard navigation, image thumbnails, pinned items that never expire, and single or bulk deletion with confirmation. It follows the system's light or dark theme.",
+                        tags: ["Search", "Pinned items", "Light/dark theme"],
+                    },
+                    privacy: {
+                        name: "Protected passwords",
+                        desc: "Items GPaste flags as passwords are masked: the value is never shown and never matches a search — it's only copied again when chosen.",
+                        tags: ["Masking", "Privacy"],
+                    },
+                    quality: {
+                        name: "Tests, translations & CI",
+                        desc: "Pure logic lives in modules tested with gjs, including the D-Bus layer, which is injectable. The UI is translated with gettext and CI fails if any string is left untranslated. The shortcut can be changed in the preferences.",
+                        tags: ["gjs tests", "gettext", "GitHub Actions"],
+                    },
+                },
+            },
+            dailyHealthyGoals: {
+                tagline:
+                    "A health app that builds the day's goals — meals and workouts — from how you're feeling.",
+                summary:
+                    "Daily Healthy Goals starts with a simple check-in — how are you feeling today? — and generates the day's goals: meals organized by time of day and suited to the user's age, and exercises with sets, reps and rest. What each person can access depends on their subscription plan, paid through Stripe, and anyone who just wants to try it can use guest mode without signing up. I built the NestJS API and the React app, with an admin panel and a UI in three languages.",
+                role: "Full-stack — product, API, frontend and payments",
+                components: {
+                    checkin: {
+                        name: "Daily check-in",
+                        desc: "The user picks how they feel that day — in pain, bloated, normal… — and the API generates the matching plan. There's one check-in per day; redoing it cascades and removes the previous goals.",
+                        tags: ["Daily state", "Generated plan", "Once a day"],
+                    },
+                    goals: {
+                        name: "Meal & workout goals",
+                        desc: "Meals by time of day, filtered by age range, with recipes and ingredients, plus exercises prescribed with sets, reps and rest. Each goal is checked off as the day goes on.",
+                        tags: ["Meals", "Prescriptions", "Progress"],
+                    },
+                    plans: {
+                        name: "Plans & payments",
+                        desc: "User types and bronze, silver and gold plans decide which foods and exercises are available. Payment goes through Stripe Checkout, and a webhook unlocks the plan as soon as it's confirmed.",
+                        tags: ["Stripe Checkout", "Webhook", "Bronze · Silver · Gold"],
+                    },
+                    guest: {
+                        name: "Guest mode & library",
+                        desc: "Guests get a temporary plan with nothing stored in the database — their goals are kept in the browser. The library gathers foods and exercises with filters.",
+                        tags: ["No sign-up", "Library", "Filters"],
+                    },
+                    admin: {
+                        name: "Admin & languages",
+                        desc: "Dashboard with metrics and CRUD for users (with soft delete), foods, exercises and plans. The UI is available in Portuguese, English and Spanish, with components organized in Atomic Design.",
+                        tags: ["Metrics", "CRUD", "pt · en · es"],
+                    },
+                },
+            },
+            packFlow: {
+                tagline:
+                    "An ERP/CRM for packaging distributors: field orders, visit routes, stock, store credit and purchasing in one system.",
+                summary:
+                    "PackFlow runs the operation of plastic-packaging distributors and resellers. Sales reps enter orders on their phones while following the day's visit route; deliveries deduct stock; store credit is tracked per customer; and restocking purchases start from suggestions computed from stock levels. The NestJS API has two access profiles — admin and operator — and the React frontend is mobile-first.",
+                role: "Full-stack — product, API and frontend",
+                components: {
+                    sales: {
+                        name: "Orders & daily route",
+                        desc: "Customers with a fixed visit day make up the day's route. Orders are entered on a phone, move through statuses until delivery, and delivery deducts stock.",
+                        tags: ["Mobile-first", "Visit routes", "Order status"],
+                    },
+                    stock: {
+                        name: "Stock & ledger",
+                        desc: "Products with unit of measure, cost, sale price and minimum and maximum stock. Every inbound and outbound movement is recorded in a stock ledger, with physical-count adjustments, always inside a transaction.",
+                        tags: ["Stock ledger", "Min/max", "Transactional"],
+                    },
+                    credit: {
+                        name: "Store credit",
+                        desc: "Credit sales per customer, with a credit limit and quick settlement; the outstanding total shows up on the dashboard.",
+                        tags: ["Credit limit", "Settlement"],
+                    },
+                    purchasing: {
+                        name: "Purchasing & suppliers",
+                        desc: "Suppliers linked to the products they sell. A purchase order starts from a suggestion — anything below minimum, topped up to maximum — and goes through receiving checks and financial approval.",
+                        tags: ["Purchase suggestions", "Receiving checks", "Accounts payable"],
+                    },
+                    access: {
+                        name: "Dashboard & access profiles",
+                        desc: "The home page sums up the day: route, low stock, store credit and bills to pay. Admins have full access while operators are limited to daily operations, via RBAC with global guards and refresh-token sessions.",
+                        tags: ["RBAC", "JWT + refresh", "Daily summary"],
                     },
                 },
             },
