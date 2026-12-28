@@ -1,35 +1,33 @@
 import { useTranslation } from "react-i18next";
 import Flag from "../Flag";
 import { BrasilFlag, EuaFlag, SpainFlag } from "../../../assets/flags";
+import { getActiveLanguage } from "../../../i18n";
+
+const languages = [
+  { code: "pt-BR", labelKey: "translateOptions.portuguese", image: BrasilFlag },
+  { code: "en-US", labelKey: "translateOptions.english", image: EuaFlag },
+  { code: "es", labelKey: "translateOptions.spanish", image: SpainFlag },
+];
 
 const TranslateOptions = () => {
   const { i18n, t } = useTranslation();
-  const selectedLanguage = i18n.language;
-
-  const handleChangeLanguage = (language: string) => {
-    i18n.changeLanguage(language);
-  };
+  const selectedLanguage = getActiveLanguage(i18n);
 
   return (
-    <div className="flex flex-row items-center mx-2 gap-[5px]">
-      <Flag
-        title={t("translateOptions.portuguese")}
-        image={BrasilFlag}
-        isSelected={selectedLanguage === "pt-BR"}
-        onClick={() => handleChangeLanguage("pt-BR")}
-      />
-      <Flag
-        title={t("translateOptions.english")}
-        image={EuaFlag}
-        isSelected={selectedLanguage === "en-US"}
-        onClick={() => handleChangeLanguage("en-US")}
-      />
-      <Flag
-        title={t("translateOptions.spanish")}
-        image={SpainFlag}
-        isSelected={selectedLanguage === "es"}
-        onClick={() => handleChangeLanguage("es")}
-      />
+    <div
+      role="group"
+      aria-label={t("translateOptions.label")}
+      className="flex flex-row items-center mx-2 gap-[5px]"
+    >
+      {languages.map((language) => (
+        <Flag
+          key={language.code}
+          label={t(language.labelKey)}
+          image={language.image}
+          isSelected={selectedLanguage === language.code}
+          onClick={() => i18n.changeLanguage(language.code)}
+        />
+      ))}
     </div>
   );
 };

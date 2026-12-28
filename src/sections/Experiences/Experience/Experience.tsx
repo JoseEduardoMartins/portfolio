@@ -8,6 +8,7 @@ import {
   DurationLabels,
 } from "../../../utils/date";
 import { Experience as ExperienceData } from "../../../data/experiences";
+import { getActiveLanguage } from "../../../i18n";
 
 interface ExperienceProps {
   experience: ExperienceData;
@@ -18,10 +19,11 @@ const Experience = ({ experience, delay }: ExperienceProps) => {
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(experience.current === true);
 
-  const start = formatMonthYear(experience.start, i18n.language);
+  const language = getActiveLanguage(i18n);
+  const start = formatMonthYear(experience.start, language);
   const end = experience.current
     ? t("home.experience.present")
-    : formatMonthYear(experience.end, i18n.language);
+    : formatMonthYear(experience.end, language);
 
   const duration = durationInYearsMonths(
     experience.start,

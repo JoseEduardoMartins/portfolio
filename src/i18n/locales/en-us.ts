@@ -1,6 +1,7 @@
 const enUs = {
     translations: {
         translateOptions: {
+            label: "Language",
             portuguese: "Portuguese",
             english: "English",
             spanish: "Spanish",
