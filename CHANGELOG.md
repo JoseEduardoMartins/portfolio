@@ -1,3 +1,10 @@
+## [1.10.1](https://github.com/JoseEduardoMartins/portfolio/compare/v1.10.0...v1.10.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **i18n:** resolve variantes regionais de idioma e torna o seletor acessível ([c2dd34d](https://github.com/JoseEduardoMartins/portfolio/commit/c2dd34d464b5bc3ec94190ce16a4203588169fb8))
+
 # [1.10.0](https://github.com/JoseEduardoMartins/portfolio/compare/v1.9.0...v1.10.0) (2026-12-24)
 
 
