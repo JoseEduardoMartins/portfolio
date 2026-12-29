@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Translator from "../../components/I18n/Translator";
+import { getActiveLanguage } from "../../i18n";
 import Icon from "../../components/Icon";
 import socials from "../../data/socials";
 import {
@@ -14,10 +15,11 @@ const actionBase =
 
 const Introduction = () => {
   const { i18n } = useTranslation();
+  const language = getActiveLanguage(i18n);
   const resume =
-    i18n.language === "en-US"
+    language === "en-US"
       ? resumeEnglish
-      : i18n.language === "es"
+      : language === "es"
         ? resumeSpanish
         : resumePortuguese;
 

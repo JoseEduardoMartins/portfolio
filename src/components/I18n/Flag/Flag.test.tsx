@@ -4,30 +4,44 @@ import { describe, expect, it, vi } from "vitest";
 import Flag from "./Flag";
 
 describe("Flag", () => {
-  it("renders an image with the given source", () => {
-    render(<Flag image="brasil.svg" isSelected={false} />);
+  it("renders a button named after the language, with a decorative image", () => {
+    const { container } = render(
+      <Flag image="brasil.svg" label="Português" isSelected={false} />
+    );
 
-    const img = screen.getByRole("img", { name: "flag" });
+    expect(screen.getByRole("button", { name: "Português" })).toBeInTheDocument();
+    const img = container.querySelector("img");
     expect(img).toHaveAttribute("src", "brasil.svg");
+    expect(img).toHaveAttribute("alt", "");
   });
 
-  it("removes the grayscale filter when selected", () => {
-    render(<Flag image="brasil.svg" isSelected />);
+  it("is pressed and in color when selected", () => {
+    const { container } = render(
+      <Flag image="brasil.svg" label="Português" isSelected />
+    );
 
-    expect(screen.getByRole("img", { name: "flag" })).toHaveClass("grayscale-0");
+    expect(screen.getByRole("button")).toHaveAttribute("aria-pressed", "true");
+    expect(container.querySelector("img")).toHaveClass("grayscale-0");
   });
 
-  it("applies the grayscale filter when not selected", () => {
-    render(<Flag image="brasil.svg" isSelected={false} />);
+  it("is not pressed and grayscale when not selected", () => {
+    const { container } = render(
+      <Flag image="brasil.svg" label="Português" isSelected={false} />
+    );
 
-    expect(screen.getByRole("img", { name: "flag" })).toHaveClass("grayscale");
+    expect(screen.getByRole("button")).toHaveAttribute("aria-pressed", "false");
+    expect(container.querySelector("img")).toHaveClass("grayscale");
   });
 
-  it("forwards click handlers", async () => {
+  it("can be activated from the keyboard", async () => {
     const onClick = vi.fn();
-    render(<Flag image="brasil.svg" isSelected={false} onClick={onClick} />);
+    render(
+      <Flag image="brasil.svg" label="Português" isSelected={false} onClick={onClick} />
+    );
 
-    await userEvent.click(screen.getByRole("img", { name: "flag" }));
+    const user = userEvent.setup();
+    await user.tab();
+    await user.keyboard(" ");
     expect(onClick).toHaveBeenCalledOnce();
   });
 });

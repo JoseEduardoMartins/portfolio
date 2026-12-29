@@ -1,6 +1,7 @@
 const ptBr = {
     translations: {
         translateOptions: {
+            label: "Idioma",
             portuguese: "Português",
             english: "Inglês",
             spanish: "Espanhol",
